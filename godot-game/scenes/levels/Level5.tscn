@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monster"]
+size = Vector2(56, 64)
+
+[node name="Level5" type="Node2D"]
+script = ExtResource("1_level")
+level_id = 5
+level_name = "幽都"
+next_level_id = 0
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.08, 0.05, 0.12, 1.0)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 360.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.15, 0.1, 0.18, 1.0)
+
+[node name="Throne" type="ColorRect" parent="."]
+offset_left = 550.0
+offset_top = 150.0
+offset_right = 750.0
+offset_bottom = 360.0
+color = Color(0.2, 0.08, 0.15, 1.0)
+
+[node name="ThroneLabel" type="Label" parent="Throne"]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 16
+text = "幽都妖殿"
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(80, 330)
+
+[node name="MonsterZone" type="Area2D" parent="."]
+position = Vector2(650, 320)
+
+[node name="MonsterShape" type="CollisionShape2D" parent="MonsterZone"]
+shape = SubResource("RectangleShape2D_monster")
+
+[node name="MonsterSprite" type="ColorRect" parent="MonsterZone"]
+offset_left = -24.0
+offset_top = -28.0
+offset_right = 24.0
+offset_bottom = 28.0
+color = Color(0.6, 0.1, 0.15, 1.0)
+
+[node name="MonsterLabel" type="Label" parent="MonsterZone"]
+offset_left = -40.0
+offset_top = -44.0
+offset_right = 40.0
+offset_bottom = -28.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "幽都妖王"
+
+[node name="ExitLabel" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 450.0
+offset_right = 450.0
+offset_bottom = 470.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "终章 · 无退路"

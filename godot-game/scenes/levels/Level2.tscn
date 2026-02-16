@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monster"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(30, 80)
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_level")
+level_id = 2
+level_name = "破庙"
+next_level_id = 3
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.12, 0.1, 0.2, 1.0)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 340.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.3, 0.22, 0.18, 1.0)
+
+[node name="Temple" type="ColorRect" parent="."]
+offset_left = 300.0
+offset_top = 180.0
+offset_right = 500.0
+offset_bottom = 340.0
+color = Color(0.3, 0.28, 0.25, 1.0)
+
+[node name="TempleLabel" type="Label" parent="Temple"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 14
+text = "破庙"
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(80, 310)
+
+[node name="MonsterZone" type="Area2D" parent="."]
+position = Vector2(400, 300)
+
+[node name="MonsterShape" type="CollisionShape2D" parent="MonsterZone"]
+shape = SubResource("RectangleShape2D_monster")
+
+[node name="MonsterSprite" type="ColorRect" parent="MonsterZone"]
+offset_left = -14.0
+offset_top = -18.0
+offset_right = 14.0
+offset_bottom = 18.0
+color = Color(0.7, 0.3, 0.7, 1.0)
+
+[node name="MonsterLabel" type="Label" parent="MonsterZone"]
+offset_left = -30.0
+offset_top = -34.0
+offset_right = 30.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "狐魅"
+
+[node name="ExitZone" type="Area2D" parent="."]
+position = Vector2(770, 300)
+
+[node name="ExitShape" type="CollisionShape2D" parent="ExitZone"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="ExitLabel" type="Label" parent="ExitZone"]
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "→出口"

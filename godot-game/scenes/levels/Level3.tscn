@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monster"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(30, 80)
+
+[node name="Level3" type="Node2D"]
+script = ExtResource("1_level")
+level_id = 3
+level_name = "黑风寨"
+next_level_id = 4
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.15, 0.18, 0.12, 1.0)
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 350.0
+offset_right = 800.0
+offset_bottom = 480.0
+color = Color(0.28, 0.2, 0.12, 1.0)
+
+[node name="Mountain" type="ColorRect" parent="."]
+offset_left = 500.0
+offset_top = 100.0
+offset_right = 700.0
+offset_bottom = 350.0
+color = Color(0.25, 0.2, 0.15, 1.0)
+
+[node name="Fort" type="ColorRect" parent="."]
+offset_left = 520.0
+offset_top = 200.0
+offset_right = 680.0
+offset_bottom = 350.0
+color = Color(0.4, 0.3, 0.2, 1.0)
+
+[node name="FortLabel" type="Label" parent="Fort"]
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 145.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 14
+text = "黑风寨"
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(80, 320)
+
+[node name="MonsterZone" type="Area2D" parent="."]
+position = Vector2(580, 310)
+
+[node name="MonsterShape" type="CollisionShape2D" parent="MonsterZone"]
+shape = SubResource("RectangleShape2D_monster")
+
+[node name="MonsterSprite" type="ColorRect" parent="MonsterZone"]
+offset_left = -18.0
+offset_top = -22.0
+offset_right = 18.0
+offset_bottom = 22.0
+color = Color(0.4, 0.4, 0.4, 1.0)
+
+[node name="MonsterLabel" type="Label" parent="MonsterZone"]
+offset_left = -40.0
+offset_top = -38.0
+offset_right = 40.0
+offset_bottom = -22.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "黑风妖将"
+
+[node name="ExitZone" type="Area2D" parent="."]
+position = Vector2(770, 310)
+
+[node name="ExitShape" type="CollisionShape2D" parent="ExitZone"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="ExitLabel" type="Label" parent="ExitZone"]
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "→出口"

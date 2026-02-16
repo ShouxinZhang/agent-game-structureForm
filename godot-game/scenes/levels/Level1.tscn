@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/LevelBase.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/drawing/Level1BG.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/drawing/WolfSprite.gd" id="3_wolf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_monster"]
+size = Vector2(52, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(30, 80)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_level")
+level_id = 1
+level_name = "青石村"
+next_level_id = 2
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(120, 300)
+
+[node name="MonsterZone" type="Area2D" parent="."]
+position = Vector2(560, 290)
+
+[node name="MonsterShape" type="CollisionShape2D" parent="MonsterZone"]
+shape = SubResource("RectangleShape2D_monster")
+
+[node name="MonsterSprite" type="Node2D" parent="MonsterZone"]
+script = ExtResource("3_wolf")
+
+[node name="MonsterLabel" type="Label" parent="MonsterZone"]
+offset_left = -30.0
+offset_top = -36.0
+offset_right = 30.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "尸狼"
+
+[node name="ExitZone" type="Area2D" parent="."]
+position = Vector2(770, 290)
+
+[node name="ExitShape" type="CollisionShape2D" parent="ExitZone"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="ExitLabel" type="Label" parent="ExitZone"]
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+text = "→出口"
