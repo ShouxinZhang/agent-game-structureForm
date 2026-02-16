@@ -4,6 +4,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+if [ ! -f "package.json" ]; then
+	echo "[check] package.json 不存在，当前为清理后的空仓状态，跳过 npm/运行时检查"
+	exit 0
+fi
+
 SMOKE_PORT="${SMOKE_PORT:-3110}"
 SMOKE_HOST="${SMOKE_HOST:-127.0.0.1}"
 SMOKE_BASE_URL="http://${SMOKE_HOST}:${SMOKE_PORT}"
@@ -22,6 +27,11 @@ npm test
 
 echo "[check] npm run build"
 npm run build
+
+if [ ! -d "app" ]; then
+	echo "[check] app 目录不存在，跳过 Next.js 运行时烟雾检查"
+	exit 0
+fi
 
 if command -v fuser >/dev/null 2>&1; then
 	fuser -k "${SMOKE_PORT}/tcp" >/dev/null 2>&1 || true
